@@ -196,16 +196,127 @@ textarea.finp{height:52px;resize:none;}
 #undo-bar span{font-size:13px;font-weight:600;}
 #undo-btn{border:none;background:#4ade80;color:#004d40;border-radius:20px;padding:5px 14px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;}
 
+
+/* ══ MODERN THEME ══ */
+:root{--sea:#0b6e6e;--sea2:#14b8a6;--sand:#f6f1e7;--ink:#10231f;--mut:#5b6f6a;--ring:rgba(20,184,166,.22);}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;background:#eef4f2;color:var(--ink);}
+header{background:rgba(11,110,110,.94);-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);box-shadow:0 6px 24px rgba(11,110,110,.28);}
+.beach-name{font-weight:800;font-size:15px;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;padding-left:4px;}
+.hbtn{background:rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;transition:transform .12s,background .12s;}
+.hbtn:active{transform:scale(.93);opacity:1;background:rgba(255,255,255,.28);}
+.legend{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:none;padding:9px 10px;gap:6px;}
+.lbtn{background:#fff;border:1px solid #dfe9e6;padding:5px 11px;font-weight:600;box-shadow:0 1px 2px rgba(16,35,31,.05);}
+.lbtn.active{background:#d9f5ef;border-color:var(--sea);}
+.rchip{border-radius:999px;padding:6px 12px;background:#fff;border:1px solid #dfe9e6;}
+.rchip.active{background:var(--sea);border-color:var(--sea);}
+.umb{border-radius:16px;transition:transform .12s,box-shadow .12s;}
+.umb:active{transform:scale(.93);opacity:1;}
+.row-num{color:var(--sea);}
+.zbtn{background:#fff;box-shadow:0 1px 4px rgba(16,35,31,.15);color:var(--sea);}
+.overlay{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:rgba(10,30,27,.45);}
+.modal{border-radius:28px 28px 0 0;box-shadow:0 -12px 48px rgba(10,30,27,.28);}
+.mstrip{height:6px;}
+.mtitle{color:var(--sea);letter-spacing:-.3px;}
+.finp,.qp-inp,#date-inp{border:1.5px solid #dbe7e4;border-radius:14px;background:#f7faf9;}
+.finp:focus,.qp-inp:focus{border-color:var(--sea2);box-shadow:0 0 0 4px var(--ring);}
+.btn{border-radius:16px;padding:14px 0;}
+.btn-save,.qp-save{background:linear-gradient(135deg,var(--sea),var(--sea2));}
+.tbtn,.qp-sbtn{border-radius:14px;}
+#quick-popup{border-radius:24px;box-shadow:0 16px 56px rgba(10,30,27,.35);}
+#multi-fab{background:linear-gradient(135deg,var(--sea),var(--sea2));}
+#multi-bar{background:var(--sea);border-radius:22px 22px 0 0;}
+.toast,#undo-bar{border-radius:16px;}
+.sr-dropdown,#date-dropdown{border-radius:0 0 20px 20px;}
+.sbtn{border-radius:12px;}
+
+/* ══ AUTH GATE ══ */
+#auth{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(120% 80% at 50% 0%,#14b8a6 0%,#0b6e6e 55%,#073f40 100%);overflow-y:auto;}
+.au-card{visibility:hidden;width:100%;max-width:380px;background:#fff;border-radius:28px;padding:26px 22px 22px;box-shadow:0 24px 70px rgba(0,0,0,.35);}
+#auth.ready .au-card{visibility:visible;}
+.au-logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--sea),var(--sea2));display:flex;align-items:center;justify-content:center;font-size:34px;margin:-58px auto 12px;box-shadow:0 10px 24px rgba(11,110,110,.4);}
+.au-card h1{font-size:24px;font-weight:900;text-align:center;color:var(--ink);letter-spacing:-.5px;}
+.au-sub{text-align:center;font-size:13px;color:var(--mut);margin:2px 0 16px;}
+.au-tabs{display:flex;background:#eef4f2;border-radius:14px;padding:4px;gap:2px;margin-bottom:16px;}
+.au-tabs button{flex:1;border:none;background:transparent;border-radius:11px;padding:9px 4px;font-size:13px;font-weight:700;color:var(--mut);font-family:inherit;cursor:pointer;}
+.au-tabs button.on{background:#fff;color:var(--sea);box-shadow:0 1px 4px rgba(16,35,31,.15);}
+.au-card label.l{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 5px;}
+.au-card .finp{padding:12px 14px;}
+.au-row{display:flex;gap:10px;}.au-row>div{flex:1;}
+.au-chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mut);cursor:pointer;}
+.au-chk input{width:17px;height:17px;accent-color:var(--sea);}
+.au-go{width:100%;margin-top:16px;border:none;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sea),var(--sea2));font-family:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(11,110,110,.3);}
+.au-go:disabled{opacity:.6;}
+.au-go:active{transform:scale(.98);}
+#auth-err{display:none;margin-top:12px;background:#fef2f2;color:#b91c1c;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center;}
+.au-note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.45;text-align:center;}
+.au-code{text-align:center;letter-spacing:6px;font-size:22px !important;font-weight:800;text-transform:uppercase;}
+
+/* ══ SHARE PANEL ══ */
+.sh-card{background:#f4f9f7;border-radius:18px;padding:14px;margin-bottom:12px;}
+.sh-lbl{font-size:12px;font-weight:800;color:var(--sea);margin-bottom:6px;}
+.sh-code{font-size:34px;font-weight:900;letter-spacing:8px;text-align:center;color:var(--ink);background:#fff;border-radius:14px;padding:12px 0 12px 8px;margin:6px 0;}
+.sh-hint{font-size:12px;color:var(--mut);line-height:1.45;}
+.sh-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.sh-b1{background:var(--sea);color:#fff;flex:1 1 100%;padding:11px;}
+.sh-b2{background:#d9f5ef;color:var(--sea);flex:1;}
+.sh-link{border:none;background:none;color:#b45309;font-weight:700;font-size:12px;margin-top:10px;cursor:pointer;font-family:inherit;}
 </style>
 </head>
 <body>
+
+<div id="auth">
+  <div class="au-card">
+    <div class="au-logo">🏖</div>
+    <h1>Paralia</h1>
+    <div class="au-sub">Κρατήσεις ομπρελών για κάθε παραλία</div>
+    <div class="au-tabs">
+      <button id="at-login" onclick="authMode('login')">Σύνδεση</button>
+      <button id="at-signup" onclick="authMode('signup')">Νέα παραλία</button>
+      <button id="at-view" onclick="authMode('view')">Προβολή</button>
+    </div>
+
+    <form id="af-login" onsubmit="doAuthLogin();return false">
+      <label class="l">Όνομα χρήστη</label>
+      <input class="finp" id="al-user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"/>
+      <label class="l">Κωδικός</label>
+      <input class="finp" id="al-pw" type="password" autocomplete="current-password"/>
+      <label class="au-chk"><input type="checkbox" id="al-rem" checked/> Να με θυμάσαι σε αυτή τη συσκευή</label>
+      <button class="au-go" type="submit">Είσοδος</button>
+      <div class="au-note">Με τον λογαριασμό μπαίνεις και κάνεις κρατήσεις.</div>
+    </form>
+
+    <form id="af-signup" style="display:none" onsubmit="doAuthSignup();return false">
+      <label class="l">Όνομα παραλίας</label>
+      <input class="finp" id="as-beach" placeholder="π.χ. Παραλία Αγίου Νικολάου" autocomplete="off"/>
+      <label class="l">Όνομα χρήστη</label>
+      <input class="finp" id="as-user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"/>
+      <label class="l">Κωδικός (τουλάχιστον 4 χαρακτήρες)</label>
+      <input class="finp" id="as-pw" type="password" autocomplete="new-password"/>
+      <div class="au-row">
+        <div><label class="l">Σειρές</label><input class="finp" id="as-rows" type="number" inputmode="numeric" value="3" min="1" max="20"/></div>
+        <div><label class="l">Ομπρέλες / σειρά</label><input class="finp" id="as-cols" type="number" inputmode="numeric" value="10" min="1" max="60"/></div>
+      </div>
+      <button class="au-go" type="submit">Δημιουργία παραλίας</button>
+      <div class="au-note">Ξεκινάς με καθαρή, δική σου εφαρμογή. Τη διάταξη την αλλάζεις αργότερα από το ⚙.</div>
+    </form>
+
+    <form id="af-view" style="display:none" onsubmit="doAuthView();return false">
+      <label class="l">Κωδικός προβολής</label>
+      <input class="finp au-code" id="av-code" maxlength="8" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="••••••"/>
+      <button class="au-go" type="submit">Προβολή κρατήσεων</button>
+      <div class="au-note">Τον κωδικό σου τον δίνει ο υπεύθυνος της παραλίας. Βλέπεις τις κρατήσεις χωρίς κωδικό λογαριασμού.</div>
+    </form>
+    <div id="auth-err"></div>
+  </div>
+</div>
 
 <div id="app-root">
 <div id="app">
   <header>
     <div class="hrow">
       <div id="sync-dot" class="sync-dot" title="Σύνδεση…"></div>
-      <div class="sp"></div>
+      <div class="sp beach-name" id="beach-name"></div>
 
       <!-- SEARCH -->
       <div id="search-box">
@@ -222,32 +333,17 @@ textarea.finp{height:52px;resize:none;}
 
       <!-- ADMIN BUTTONS -->
       <div id="admin-btns" style="display:none;align-items:center;gap:4px;">
-        <button class="hbtn" onclick="openPanel('staff')">Προσωπικό</button>
+        <button class="hbtn" onclick="openPanel('staff')">👥</button>
         <button class="hbtn" onclick="openConfig()">⚙</button>
+        <button class="hbtn" onclick="openPanel('share')">🔗</button>
         <button class="hbtn" id="trash-btn" onclick="openPanel('trash')">↩</button>
         <button class="hbtn" onclick="openPanel('history')">📋</button>
         <button class="hbtn danger" id="clear-confirm-btn" style="display:none" onclick="clearAllToday()">Επιβεβαίωση</button>
         <button class="hbtn" id="clear-btn" onclick="showClearPickerModal()">🗑</button>
-        <button class="hbtn exit-btn" onclick="doLogout()">Έξοδος</button>
+        <button class="hbtn exit-btn" onclick="doLogout()" title="Έξοδος">⏻</button>
       </div>
 
-      <!-- LOGIN -->
-      <div id="login-box">
-        <button class="hbtn" onclick="toggleLogin()">🔒</button>
-        <div id="login-dropdown">
-          <div class="login-title">Κωδικός διαχειριστή</div>
-          <div class="login-row">
-            <input id="pw-inp" type="password" placeholder="••••••••"
-              onkeydown="if(event.key==='Enter')doLogin()"/>
-            <button class="login-go" onclick="doLogin()">→</button>
-          </div>
-          <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#555;cursor:pointer;">
-            <input type="checkbox" id="remember-chk" style="accent-color:#004d40;width:14px;height:14px;"/>
-            Να με θυμάσαι
-          </label>
-          <div id="pw-err">Λάθος κωδικός</div>
-        </div>
-      </div>
+      <button class="hbtn exit-btn" id="viewer-exit" style="display:none" onclick="doLogout()">Έξοδος</button>
     </div>
   </header>
 
@@ -403,9 +499,10 @@ firebase.initializeApp({
   appId:             "1:734891573148:web:1d9148f4234189aa209259",
 });
 const database = firebase.database();
+let base="";
+const DB={ref:p=>database.ref(base+(p?"/"+p:""))};
 
 // ══ CONSTANTS ══
-const PASSWORD = "imperial2018";
 function localToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 const TODAY    = localToday();
 
@@ -420,7 +517,7 @@ let loggedIn     = false;
 let selectedDate = TODAY;
 let filterStatus = "all";
 let filterRow    = 0;
-let umbrellas    = buildDefault();
+let umbrellas    = [];
 let staff        = [];
 let reservations = {};
 let trash        = {};
@@ -465,7 +562,9 @@ function toggleArrived(label,e){
 loadArrivedToday();
 
 // ══ FIREBASE LISTENERS ══
-database.ref("reservations").on("value", snap=>{
+function startListeners(){
+DB.ref("meta").on("value",snap=>{beachMeta=snap.val()||{};const n=document.getElementById("beach-name");if(n)n.textContent=beachMeta.name||"";if(beachMeta.name)document.title="🏖 "+beachMeta.name;if(currentPanel==="share")renderSharePanel();});
+DB.ref("reservations").on("value", snap=>{
   const data=snap.val()||{};
   reservations={};
   Object.values(data).forEach(v=>{ if(v&&v.label&&v.date) reservations[v.label+"|"+v.date]=v; });
@@ -473,23 +572,25 @@ database.ref("reservations").on("value", snap=>{
   renderGrid(); renderLegend();
 }, ()=>{ document.getElementById("sync-dot").className="sync-dot error"; });
 
-database.ref("config/umbrellas").on("value", snap=>{
+DB.ref("config/umbrellas").on("value", snap=>{
   const data=snap.val();
-  umbrellas=Array.isArray(data)?data:buildDefault();
+  umbrellas=Array.isArray(data)?data:[];
   renderGrid(); renderLegend(); renderRowChips();
 });
 
-database.ref("config/staff").on("value", snap=>{
+DB.ref("config/staff").on("value", snap=>{
   const data=snap.val();
   staff=Array.isArray(data)?data:[];
 });
 
-database.ref("trash").on("value", snap=>{
+DB.ref("trash").on("value", snap=>{
   trash=snap.val()||{};
   const cnt=Object.keys(trash).length;
   const btn=document.getElementById("trash-btn");
   if(btn) btn.innerHTML="↩"+(cnt>0?'<span class="bdg">'+cnt+'</span>':"");
 });
+
+}
 
 // ══ GRID ══
 function getRes(label){return reservations[label+"|"+selectedDate]||null;}
@@ -596,57 +697,179 @@ function setDate(d){
 }
 function toggleDate(){
   document.getElementById("date-dropdown").classList.toggle("open");
-  document.getElementById("login-dropdown").classList.remove("open");
 }
 function onDateChange(v){setDate(v);document.getElementById("date-dropdown").classList.remove("open");}
 
-// ══ LOGIN ══
-function toggleLogin(){
-  document.getElementById("login-dropdown").classList.toggle("open");
-  document.getElementById("date-dropdown").classList.remove("open");
-  if(document.getElementById("login-dropdown").classList.contains("open"))
-    setTimeout(()=>document.getElementById("pw-inp").focus(),80);
+// ══ ΛΟΓΑΡΙΑΣΜΟΙ / ΠΑΡΑΛΙΕΣ ══
+let S=null, beachMeta={}, legacyAvail=false;
+const $=id=>document.getElementById(id);
+const SKEY="paralia_session";
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))]);
+function loadSession(){try{return JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)||"null");}catch(e){return null;}}
+function clearSession(){try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem("admin_remember");}catch(e){}}
+function saveSession(s,remember){clearSession();try{(remember?localStorage:sessionStorage).setItem(SKEY,JSON.stringify(s));}catch(e){}}
+function normUser(u){return String(u||"").trim().toLowerCase();}
+function validUser(u){return /^[\p{L}\p{N}_-]{3,20}$/u.test(u);}
+function rnd(chars,n){const a=new Uint32Array(n);crypto.getRandomValues(a);let s="";a.forEach(v=>{s+=chars[v%chars.length];});return s;}
+async function hashPw(pw,user){
+  const str="paralia|"+user+"|"+pw;
+  try{const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
+  catch(e){let h=5381;for(const c of str)h=((h<<5)+h+c.charCodeAt(0))>>>0;return "x"+h.toString(16);}
 }
-function doLogin(){
-  const val=document.getElementById("pw-inp").value;
-  if(val===PASSWORD){
-    loggedIn=true;
-    const remember=document.getElementById("remember-chk").checked;
-    if(remember) localStorage.setItem("admin_remember","1");
-    else localStorage.removeItem("admin_remember");
-    document.getElementById("pw-inp").value="";
-    document.getElementById("pw-err").style.display="none";
-    document.getElementById("pw-inp").classList.remove("err");
-    document.getElementById("login-dropdown").classList.remove("open");
-    document.getElementById("login-box").style.display="none";
-    document.getElementById("admin-btns").style.display="flex";
-    document.getElementById("multi-fab").style.display="flex";
-    renderGrid(); renderLegend();
-  } else {
-    document.getElementById("pw-inp").classList.add("err");
-    document.getElementById("pw-err").style.display="block";
-    document.getElementById("pw-inp").value="";
-    setTimeout(()=>document.getElementById("pw-inp").focus(),50);
+async function reserveCode(id){
+  for(let i=0;i<10;i++){
+    const c=rnd("ABCDEFGHJKLMNPQRSTUVWXYZ23456789",6);
+    const t=await database.ref("viewCodes/"+c).transaction(x=>x===null?id:undefined);
+    if(t.committed)return c;
   }
+  throw new Error("code");
 }
-function doLogout(){
-  loggedIn=false;
-  localStorage.removeItem("admin_remember");
-  document.getElementById("admin-btns").style.display="none";
-  document.getElementById("login-box").style.display="";
-  document.getElementById("multi-fab").style.display="none";
-  multiCancel();
-  clearClearConfirm();
-  renderGrid(); renderLegend();
+
+function authMode(m){["login","signup","view"].forEach(k=>{$("af-"+k).style.display=k===m?"":"none";$("at-"+k).classList.toggle("on",k===m);});authErr("");}
+function authErr(t){const e=$("auth-err");e.textContent=t||"";e.style.display=t?"block":"none";}
+function authBusy(b){document.querySelectorAll("#auth .au-go").forEach(x=>{x.disabled=b;});}
+function showAuth(){$("auth").classList.add("ready");authMode("login");}
+
+function startSession(s,remember){saveSession(s,remember);enterApp(s);}
+function enterApp(s){
+  S=s;base="beaches/"+s.beachId;loggedIn=s.role==="owner";
+  $("auth").style.display="none";
+  $("admin-btns").style.display=loggedIn?"flex":"none";
+  $("viewer-exit").style.display=loggedIn?"none":"";
+  $("multi-fab").style.display=loggedIn?"flex":"none";
+  startListeners();
+  if(loggedIn)checkLegacy();
+  renderGrid();renderLegend();renderRowChips();
 }
-function autoLogin(){
-  if(localStorage.getItem("admin_remember")==="1"){
-    loggedIn=true;
-    document.getElementById("login-box").style.display="none";
-    document.getElementById("admin-btns").style.display="flex";
-    document.getElementById("multi-fab").style.display="flex";
-    renderGrid(); renderLegend();
+
+async function doAuthLogin(){
+  const u=normUser($("al-user").value),pw=$("al-pw").value;
+  if(!u||!pw)return authErr("Συμπλήρωσε όνομα χρήστη και κωδικό");
+  authErr("");authBusy(true);
+  try{
+    const h=await hashPw(pw,u);
+    const a=validUser(u)?(await database.ref("accounts/"+u).once("value")).val():null;
+    if(!a||a.hash!==h)authErr("Λάθος όνομα χρήστη ή κωδικός");
+    else startSession({role:"owner",user:u,beachId:a.beachId,hash:h},$("al-rem").checked);
+  }catch(e){authErr("Πρόβλημα σύνδεσης. Δοκίμασε ξανά.");}
+  authBusy(false);
+}
+
+async function doAuthSignup(){
+  const bn=$("as-beach").value.trim(),u=normUser($("as-user").value),pw=$("as-pw").value;
+  const rows=Math.min(20,Math.max(1,parseInt($("as-rows").value)||3));
+  const cols=Math.min(60,Math.max(1,parseInt($("as-cols").value)||10));
+  if(!bn)return authErr("Γράψε το όνομα της παραλίας");
+  if(!validUser(u))return authErr("Όνομα χρήστη: 3–20 γράμματα ή αριθμοί, χωρίς κενά");
+  if(pw.length<4)return authErr("Ο κωδικός θέλει τουλάχιστον 4 χαρακτήρες");
+  authErr("");authBusy(true);
+  try{
+    const h=await hashPw(pw,u),id=rnd("abcdefghijklmnopqrstuvwxyz0123456789",12);
+    const tx=await database.ref("accounts/"+u).transaction(c=>c===null?{beachId:id,hash:h,createdAt:Date.now()}:undefined);
+    if(!tx.committed){authErr("Αυτό το όνομα χρήστη υπάρχει ήδη. Διάλεξε άλλο.");authBusy(false);return;}
+    const code=await reserveCode(id);
+    const ups=[];for(let r=1;r<=rows;r++)for(let c=1;c<=cols;c++)ups.push({uid:r+"-"+c,row:r,label:String(r*100+c),enabled:true});
+    await database.ref("beaches/"+id).set({meta:{name:bn,viewCode:code,owner:u},config:{umbrellas:ups}});
+    startSession({role:"owner",user:u,beachId:id,hash:h},true);
+  }catch(e){authErr("Δεν ολοκληρώθηκε η εγγραφή. Έλεγξε τη σύνδεση και δοκίμασε ξανά.");}
+  authBusy(false);
+}
+
+async function tryView(code){
+  code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(code.length<4)return false;
+  try{
+    const id=(await withTimeout(database.ref("viewCodes/"+code).once("value"),8000)).val();
+    if(!id)return false;
+    startSession({role:"viewer",beachId:id,code},true);return true;
+  }catch(e){return false;}
+}
+async function doAuthView(){authErr("");authBusy(true);if(!(await tryView($("av-code").value)))authErr("Δεν βρέθηκε αυτός ο κωδικός προβολής");authBusy(false);}
+
+async function boot(){
+  const m=location.hash.match(/v=([A-Za-z0-9]+)/);
+  if(m){
+    if(await tryView(m[1])){history.replaceState(null,"",location.pathname+location.search);return;}
+    showAuth();authMode("view");authErr("Ο σύνδεσμος δεν ισχύει πια. Ζήτησε νέο κωδικό προβολής.");return;
   }
+  const s=loadSession();
+  if(s&&s.beachId){
+    let ok=true;
+    try{
+      if(s.role==="owner"){const a=(await withTimeout(database.ref("accounts/"+s.user).once("value"),6000)).val();ok=!!a&&a.hash===s.hash&&a.beachId===s.beachId;}
+      else ok=(await withTimeout(database.ref("viewCodes/"+s.code).once("value"),6000)).val()===s.beachId;
+    }catch(e){ok=true;}
+    if(ok){enterApp(s);return;}
+    clearSession();
+  }
+  showAuth();
+}
+function doLogout(){clearSession();history.replaceState(null,"",location.pathname+location.search);location.reload();}
+
+// ══ ΚΟΙΝΟΠΟΙΗΣΗ ══
+function copyTxt(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>showToast("✓ Αντιγράφηκε","s"),()=>showToast("Δεν αντιγράφηκε","e"));
+  else{const i=document.createElement("input");i.value=t;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove();showToast("✓ Αντιγράφηκε","s");}
+}
+function viewLink(){return location.href.split("#")[0]+"#v="+(beachMeta.viewCode||"");}
+function shareLink(){
+  if(navigator.share)navigator.share({title:(beachMeta.name||"Παραλία")+" — κρατήσεις",text:"Κωδικός προβολής: "+beachMeta.viewCode,url:viewLink()}).catch(()=>{});
+  else copyTxt(viewLink());
+}
+async function regenCode(){
+  if(!confirm("Ο παλιός κωδικός προβολής θα σταματήσει να δουλεύει. Συνέχεια;"))return;
+  try{
+    const old=beachMeta.viewCode,c=await reserveCode(S.beachId);
+    await DB.ref("meta/viewCode").set(c);
+    if(old)await database.ref("viewCodes/"+old).remove();
+    showToast("✓ Νέος κωδικός: "+c,"s");
+  }catch(e){showToast("Σφάλμα","e");}
+}
+function renderSharePanel(){
+  const code=beachMeta.viewCode||"…";
+  $("panel-body").innerHTML=`
+    <div class="mtitle" style="margin-bottom:2px">🔗 Κοινοποίηση</div>
+    <div class="msub">${esc(beachMeta.name||"")}</div>
+    <div class="sh-card">
+      <div class="sh-lbl">👁 Κωδικός προβολής</div>
+      <div class="sh-code">${esc(code)}</div>
+      <div class="sh-hint">Όποιος τον έχει βλέπει τις κρατήσεις, χωρίς να μπορεί να αλλάξει κάτι. Δουλεύει και ως σύνδεσμος.</div>
+      <div class="sh-btns">
+        <button class="sbtn sh-b1" onclick="shareLink()">📤 Αποστολή</button>
+        <button class="sbtn sh-b2" onclick="copyTxt(beachMeta.viewCode)">Αντιγραφή κωδικού</button>
+        <button class="sbtn sh-b2" onclick="copyTxt(viewLink())">Αντιγραφή συνδέσμου</button>
+      </div>
+      <button class="sh-link" onclick="regenCode()">↻ Νέος κωδικός (ο παλιός σταματά)</button>
+    </div>
+    <div class="sh-card">
+      <div class="sh-lbl">🔑 Για να κάνει κρατήσεις κάποιος</div>
+      <div class="sh-hint">Δώσε του το όνομα χρήστη <b>${esc(S.user)}</b> και τον κωδικό σου. Μπαίνει από «Σύνδεση» και βλέπει και κάνει κρατήσεις στη δική σου παραλία.</div>
+    </div>
+    ${legacyAvail?`<div class="sh-card">
+      <div class="sh-lbl">⬇ Παλιές κρατήσεις</div>
+      <div class="sh-hint">Βρέθηκαν δεδομένα από την προηγούμενη εφαρμογή. Μεταφέρονται μία φορά, μόνο σε έναν λογαριασμό.</div>
+      <div class="sh-btns"><button class="sbtn sh-b1" onclick="importLegacy()">Μεταφορά στην παραλία μου</button></div>
+    </div>`:""}`;
+}
+
+// ══ ΜΕΤΑΦΟΡΑ ΠΑΛΙΩΝ ΔΕΔΟΜΕΝΩΝ (μία φορά) ══
+async function checkLegacy(){
+  try{
+    if((await database.ref("legacyClaimed").once("value")).val()){legacyAvail=false;return;}
+    legacyAvail=(await database.ref("reservations").limitToFirst(1).once("value")).exists();
+  }catch(e){legacyAvail=false;}
+}
+async function importLegacy(){
+  if(!confirm("Να μεταφερθούν οι παλιές κρατήσεις και η διάταξη σε αυτή την παραλία; Γίνεται μόνο μία φορά."))return;
+  try{
+    const t=await database.ref("legacyClaimed").transaction(c=>c===null?S.beachId:undefined);
+    if(!t.committed){legacyAvail=false;renderSharePanel();showToast("Έχουν ήδη μεταφερθεί","i");return;}
+    const paths=["reservations","config/umbrellas","config/staff","trash"];
+    const snaps=await Promise.all(paths.map(p=>database.ref(p).once("value")));
+    const up={};snaps.forEach((s,i)=>{if(s.exists())up[paths[i]]=s.val();});
+    await database.ref(base).update(up);
+    legacyAvail=false;renderSharePanel();showToast("✓ Μεταφέρθηκαν οι παλιές κρατήσεις","s");
+  }catch(e){showToast("Σφάλμα μεταφοράς","e");}
 }
 
 // ══ SEARCH ══
@@ -794,7 +1017,7 @@ function multiSave(){
   let p=Promise.resolve();
   labels.forEach(label=>{
     const entry={label,date:selectedDate,name,time:"10:00",notes:"",status:"booked",staff:"",updatedAt:new Date().toISOString()};
-    p=p.then(()=>database.ref("reservations/"+safeKey(label,selectedDate)).set(entry));
+    p=p.then(()=>DB.ref("reservations/"+safeKey(label,selectedDate)).set(entry));
   });
   p.then(()=>{showToast("✓ Κρατήθηκαν "+labels.length+" ομπρέλες","s");multiCancel();})
    .catch(()=>showToast("Σφάλμα","e"));
@@ -811,8 +1034,8 @@ function multiDelete(){
   toDelete.forEach(label=>{
     const entry=reservations[label+"|"+selectedDate];
     const trashId=uid();
-    p=p.then(()=>database.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()}))
-       .then(()=>database.ref("reservations/"+safeKey(label,selectedDate)).remove());
+    p=p.then(()=>DB.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()}))
+       .then(()=>DB.ref("reservations/"+safeKey(label,selectedDate)).remove());
   });
   p.then(()=>{multiCancel();}).catch(()=>showToast("Σφάλμα","e"));
 }
@@ -850,7 +1073,7 @@ function qpSave(){
   const time=document.getElementById("qp-time").value||"10:00";
   const staffVal=document.getElementById("qp-staff").value||"";
   const entry={label:qpLabel,date:saveDate,name,time,notes:"",status:qpStatus,staff:staffVal,updatedAt:new Date().toISOString()};
-  database.ref("reservations/"+safeKey(qpLabel,saveDate)).set(entry)
+  DB.ref("reservations/"+safeKey(qpLabel,saveDate)).set(entry)
     .then(()=>{showToast("✓ Ομπρέλα "+qpLabel+(name?" — "+name:""),"s");qpClose();})
     .catch(()=>showToast("Σφάλμα","e"));
 }
@@ -919,7 +1142,7 @@ function doUndo(){
   if(undoTimer)clearTimeout(undoTimer);
   let p=Promise.resolve();
   entries.forEach(entry=>{
-    p=p.then(()=>database.ref("reservations/"+safeKey(entry.label,entry.date)).set(entry));
+    p=p.then(()=>DB.ref("reservations/"+safeKey(entry.label,entry.date)).set(entry));
   });
   p.then(()=>showToast("↩ Αναιρέθηκε","s")).catch(()=>showToast("Σφάλμα αναίρεσης","e"));
 }
@@ -1108,9 +1331,9 @@ function saveRes(){
   let p=Promise.resolve();
   // Αν επεξεργαστήκαμε μελλοντική κράτηση και άλλαξε η ημερομηνία, σβήσε την παλιά
   if(oldDate && oldDate!==saveDate){
-    p=database.ref("reservations/"+safeKey(currentModal.label,oldDate)).remove();
+    p=DB.ref("reservations/"+safeKey(currentModal.label,oldDate)).remove();
   }
-  p.then(()=>database.ref("reservations/"+safeKey(currentModal.label,saveDate)).set(entry))
+  p.then(()=>DB.ref("reservations/"+safeKey(currentModal.label,saveDate)).set(entry))
     .then(()=>{showToast("✓ Αποθηκεύτηκε — Ομπρέλα "+currentModal.label,"s");closeModal();})
     .catch(()=>showToast("Σφάλμα αποθήκευσης","e"));
 }
@@ -1121,8 +1344,8 @@ function deleteFutureRes(){
   const entry=reservations[label+"|"+date];
   if(!entry)return;
   const trashId=uid();
-  database.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()})
-    .then(()=>database.ref("reservations/"+safeKey(label,date)).remove())
+  DB.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()})
+    .then(()=>DB.ref("reservations/"+safeKey(label,date)).remove())
     .then(()=>{showToast("Διαγράφηκε η κράτηση "+fmtDate(date),"i");closeModal();})
     .catch(()=>showToast("Σφάλμα","e"));
 }
@@ -1132,8 +1355,8 @@ function deleteFutureItem(date){
   const entry=reservations[label+"|"+date];
   if(!entry)return;
   const trashId=uid();
-  database.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()})
-    .then(()=>database.ref("reservations/"+safeKey(label,date)).remove())
+  DB.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()})
+    .then(()=>DB.ref("reservations/"+safeKey(label,date)).remove())
     .then(()=>{
       showToast("Διαγράφηκε — "+fmtDate(date),"i");
       // Επαναφόρτωση modal: αν δεν υπάρχουν άλλες μελλοντικές → κλείσε
@@ -1230,8 +1453,8 @@ function deleteRes(){
   if(!entry)return;
   const snapshot={...entry};
   const trashId=uid();
-  database.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()})
-    .then(()=>database.ref("reservations/"+safeKey(label,selectedDate)).remove())
+  DB.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()})
+    .then(()=>DB.ref("reservations/"+safeKey(label,selectedDate)).remove())
     .then(()=>{closeModal();pushUndo([snapshot],"Διαγράφηκε — "+snapshot.name);})
     .catch(()=>showToast("Σφάλμα","e"));
 }
@@ -1282,8 +1505,8 @@ function doClearPickerDelete(){
   toDel.forEach(u=>{
     const entry=reservations[u.label+"|"+d];
     const trashId=uid();
-    p=p.then(()=>database.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()}))
-       .then(()=>database.ref("reservations/"+safeKey(u.label,d)).remove());
+    p=p.then(()=>DB.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()}))
+       .then(()=>DB.ref("reservations/"+safeKey(u.label,d)).remove());
   });
   p.then(()=>{closeClearPicker();showToast("Διαγράφηκαν "+toDel.length+" κρατήσεις ("+fmtDate(d)+")","i");})
    .catch(()=>showToast("Σφάλμα","e"));
@@ -1386,8 +1609,8 @@ function historyDeleteDay(date){
   let p=Promise.resolve();
   toDel.forEach(entry=>{
     const trashId=uid();
-    p=p.then(()=>database.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()}))
-       .then(()=>database.ref("reservations/"+safeKey(entry.label,entry.date)).remove());
+    p=p.then(()=>DB.ref("trash/"+trashId).set({...entry,trashId,deletedAt:new Date().toISOString()}))
+       .then(()=>DB.ref("reservations/"+safeKey(entry.label,entry.date)).remove());
   });
   p.then(()=>{
     showToast("Διαγράφηκαν "+toDel.length+" κρατήσεις ("+fmtDate(date)+")","i");
@@ -1402,6 +1625,7 @@ function openPanel(type){
   document.getElementById("panel-footer").style.display="none";
   if(type==="staff") renderStaffPanel();
   else if(type==="trash") renderTrashPanel();
+  else if(type==="share") renderSharePanel();
   else if(type==="history"){historyFilterDate="";historyDeleteConfirmDate="";renderHistoryPanel();}
   document.getElementById("panel-overlay").style.display="flex";
 }
@@ -1425,10 +1649,10 @@ function addStaff(){
   const name=(inp?inp.value:"").trim();
   if(!name||staff.includes(name))return;
   const updated=[...staff,name];
-  database.ref("config/staff").set(updated).then(()=>renderStaffPanel());
+  DB.ref("config/staff").set(updated).then(()=>renderStaffPanel());
 }
 function removeStaff(name){
-  database.ref("config/staff").set(staff.filter(s=>s!==name)).then(()=>renderStaffPanel());
+  DB.ref("config/staff").set(staff.filter(s=>s!==name)).then(()=>renderStaffPanel());
 }
 
 let trashDeleteAllConfirm=false;
@@ -1461,20 +1685,20 @@ function showClearAllTrash(){trashDeleteAllConfirm=true;renderTrashPanel();}
 function cancelClearAllTrash(){trashDeleteAllConfirm=false;renderTrashPanel();}
 function clearAllTrash(){
   trashDeleteAllConfirm=false;
-  database.ref("trash").remove()
+  DB.ref("trash").remove()
     .then(()=>{showToast("&#128465; Ο κάδος αδειάστηκε","s");renderTrashPanel();})
     .catch(()=>showToast("Σφάλμα","e"));
 }
 function restoreItem(trashId){
   const item=trash[trashId];if(!item)return;
   const{trashId:_,deletedAt,...entry}=item;
-  database.ref("reservations/"+safeKey(entry.label,entry.date)).set(entry)
-    .then(()=>database.ref("trash/"+trashId).remove())
+  DB.ref("reservations/"+safeKey(entry.label,entry.date)).set(entry)
+    .then(()=>DB.ref("trash/"+trashId).remove())
     .then(()=>{showToast("↩ Επαναφέρθηκε!","s");renderTrashPanel();})
     .catch(()=>showToast("Σφάλμα","e"));
 }
 function clearItem(trashId){
-  database.ref("trash/"+trashId).remove().then(()=>renderTrashPanel());
+  DB.ref("trash/"+trashId).remove().then(()=>renderTrashPanel());
 }
 
 // ══ CONFIG ══
@@ -1526,7 +1750,7 @@ function cfgAddRow(){
 }
 function cfgRemoveRow(row){cfgUmbs=cfgUmbs.filter(u=>u.row!==row);renderConfigPanel();}
 function saveConfig(){
-  database.ref("config/umbrellas").set(cfgUmbs)
+  DB.ref("config/umbrellas").set(cfgUmbs)
     .then(()=>{closePanel();showToast("✓ Διάταξη αποθηκεύτηκε","s");})
     .catch(()=>showToast("Σφάλμα","e"));
 }
@@ -1568,7 +1792,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   try{
     const c=document.createElement("canvas");c.width=180;c.height=180;
     const ctx=c.getContext("2d");
-    ctx.fillStyle="#004d40";
+    ctx.fillStyle="#0b6e6e";
     ctx.beginPath();ctx.roundRect(0,0,180,180,40);ctx.fill();
     ctx.font="110px serif";ctx.textAlign="center";ctx.textBaseline="middle";
     ctx.fillText("🏖",90,95);
@@ -1580,7 +1804,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 // ══ CLOSE DROPDOWNS ══
 document.addEventListener("mousedown",function(e){
   if(!e.target.closest("#date-box"))   document.getElementById("date-dropdown").classList.remove("open");
-  if(!e.target.closest("#login-box"))  document.getElementById("login-dropdown").classList.remove("open");
   if(!e.target.closest("#search-box")){
     document.getElementById("sr-dropdown").classList.remove("open");
     document.getElementById("sr-dropdown").innerHTML="";
@@ -1589,7 +1812,7 @@ document.addEventListener("mousedown",function(e){
 
 // ══ INIT ══
 setDate(TODAY);
-autoLogin();
+boot();
 renderGrid();
 renderLegend();
 renderRowChips();
