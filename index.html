@@ -616,6 +616,9 @@ function toggleArrived(label,e){
 }
 loadArrivedToday();
 
+// ══ ΑΥΤΟΜΑΤΗ ΔΙΑΓΡΑΦΗ: κρατούνται οι τελευταίες 3 ημέρες (παλιότερες σβήνονται, οι μελλοντικές μένουν) ══
+const KEEP_DAYS=3;
+function cutoffDate(){const d=new Date();d.setDate(d.getDate()-KEEP_DAYS);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 // ══ FIREBASE LISTENERS ══
 function startListeners(){
 DB.ref("staff").on("value",sn=>{staffAccts=sn.val()||{};if(currentPanel==="share")renderSharePanel();});
@@ -623,7 +626,13 @@ DB.ref("meta").on("value",snap=>{beachMeta=snap.val()||{};const n=document.getEl
 DB.ref("reservations").on("value", snap=>{
   const data=snap.val()||{};
   reservations={};
-  Object.values(data).forEach(v=>{ if(v&&v.label&&v.date) reservations[v.label+"|"+v.date]=v; });
+  const cut=cutoffDate(),old={};
+  Object.entries(data).forEach(([k,v])=>{
+    if(!v||!v.label||!v.date)return;
+    if(v.date<cut){old[k]=null;return;}
+    reservations[v.label+"|"+v.date]=v;
+  });
+  if(loggedIn&&Object.keys(old).length)DB.ref("reservations").update(old);
   document.getElementById("sync-dot").className="sync-dot ok";
   renderGrid(); renderLegend();
 }, ()=>{ document.getElementById("sync-dot").className="sync-dot error"; });
@@ -641,6 +650,7 @@ DB.ref("config/staff").on("value", snap=>{
 
 DB.ref("trash").on("value", snap=>{
   trash=snap.val()||{};
+  if(loggedIn){const cut=cutoffDate(),o={};Object.entries(trash).forEach(([k,v])=>{if(v&&(v.deletedAt||"").slice(0,10)<cut)o[k]=null;});if(Object.keys(o).length)DB.ref("trash").update(o);}
   const cnt=Object.keys(trash).length;
   const btn=document.getElementById("trash-btn");
   if(btn) btn.innerHTML=IC.undo+(cnt>0?'<span class="bdg">'+cnt+'</span>':"");
@@ -1691,7 +1701,8 @@ function renderHistoryPanel(){
   const allDates=[...new Set(Object.values(reservations).map(r=>r.date))].sort((a,b)=>b.localeCompare(a));
   const filteredDates=historyFilterDate?allDates.filter(d=>d===historyFilterDate):allDates;
 
-  let html=`<div class="mtitle" style="margin-bottom:8px">Ιστορικό Κρατήσεων</div>
+  let html=`<div class="mtitle" style="margin-bottom:2px">Ιστορικό Κρατήσεων</div>
+  <div style="font-size:12px;color:#71717a;margin-bottom:10px">Κρατιούνται οι τελευταίες 3 ημέρες. Οι παλιότερες διαγράφονται αυτόματα.</div>
   <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
     <input type="date" id="hist-date-inp" class="finp" style="flex:1;min-width:130px;" value="${esc(historyFilterDate)}"
       onchange="historyFilterDate=this.value;historyDeleteConfirmDate='';renderHistoryPanel()"/>
