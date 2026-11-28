@@ -813,9 +813,12 @@ function fbErr(e){const c=(e&&e.code)||"";
   if(/wrong-password|user-not-found|invalid-credential|invalid-login/.test(c))return "Λάθος email ή κωδικός.";
   if(/too-many/.test(c))return "Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγο.";
   if(/network/.test(c))return "Πρόβλημα σύνδεσης. Έλεγξε το internet.";
+  if(/configuration-not-found/.test(c))return "Το Authentication δεν έχει ξεκινήσει στο Firebase. Πάτα Get started και ενεργοποίησε το Email/Password.";
+  if(/api-key|invalid-api/.test(c))return "Το κλειδί του Firebase δεν είναι έγκυρο ("+c+").";
+  if(/unauthorized-domain/.test(c))return "Η διεύθυνση της εφαρμογής δεν είναι εξουσιοδοτημένη στο Firebase (Authentication → Settings → Authorized domains).";
   if(/operation-not-allowed/.test(c))return "Η είσοδος με email δεν έχει ενεργοποιηθεί στο Firebase.";
   if(/PERMISSION_DENIED/i.test(c+(e&&e.message||"")))return "Η βάση δεν επιτρέπει την πρόσβαση. Έλεγξε τους κανόνες (rules) στο Firebase.";
-  return "Κάτι πήγε στραβά. Δοκίμασε ξανά.";}
+  return "Κάτι πήγε στραβά ("+(c||(e&&e.message)||"άγνωστο")+")";}
 async function createBeach(user,name,rows,cols){
   const id=rnd("abcdefghijklmnopqrstuvwxyz0123456789",12);
   await database.ref("accounts/"+user.uid).set({beachId:id,email:user.email,createdAt:Date.now()});
@@ -844,7 +847,7 @@ async function doAuthLogin(){
   const em=id.includes("@")?id:staffEmail(id);
   authErr("");authBusy(true);
   try{
-    await auth.setPersistence($("al-rem").checked?PERS().LOCAL:PERS().SESSION);
+    try{await auth.setPersistence($("al-rem").checked?PERS().LOCAL:PERS().SESSION);}catch(_){}
     const cr=await auth.signInWithEmailAndPassword(em,pw);
     await enterOwner(cr.user);
   }catch(e){authErr(fbErr(e));}
@@ -859,7 +862,7 @@ async function doAuthSignup(){
   if(pw.length<6)return authErr("Ο κωδικός θέλει τουλάχιστον 6 χαρακτήρες");
   authErr("");authBusy(true);
   try{
-    await auth.setPersistence(PERS().LOCAL);
+    try{await auth.setPersistence(PERS().LOCAL);}catch(_){}
     const cr=await auth.createUserWithEmailAndPassword(em,pw);
     await createBeach(cr.user,bn,rows,cols);
     await enterOwner(cr.user);
