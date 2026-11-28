@@ -1,0 +1,41 @@
+{
+  "rules": {
+    "accounts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "staffIndex": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('accounts').child(auth.uid).child('beachId').val() === newData.val() || (!newData.exists() && root.child('accounts').child(auth.uid).child('beachId').val() === data.val()))"
+      }
+    },
+    "viewCodes": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && (!data.exists() || root.child('accounts').child(auth.uid).child('beachId').val() === data.val())"
+      }
+    },
+    "beaches": {
+      "$id": {
+        ".read": true,
+        ".write": "auth != null && root.child('accounts').child(auth.uid).child('beachId').val() === $id",
+        "reservations": {
+          ".write": "auth != null && root.child('beaches').child($id).child('staff').child(auth.uid).exists()"
+        },
+        "trash": {
+          ".write": "auth != null && root.child('beaches').child($id).child('staff').child(auth.uid).exists()"
+        }
+      }
+    },
+    "legacyClaimed": {
+      ".read": true,
+      ".write": "auth != null && !data.exists()"
+    },
+    "reservations": { ".read": true, ".write": false },
+    "config":       { ".read": true, ".write": false },
+    "trash":        { ".read": true, ".write": false }
+  }
+}
